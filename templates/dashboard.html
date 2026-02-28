@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome, {{ current_user.username }}</h2>
+<p>Here are your enrolled courses:</p>
+
+<div class="row">
+    {% for enrollment in enrolled_courses %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ enrollment.course.title }}</h5>
+                <p>{{ enrollment.course.description[:100] }}...</p>
+                <p><strong>Instructor:</strong> {{ enrollment.course.instructor }}</p>
+                <a href="{{ url_for('unenroll', enrollment_id=enrollment.id) }}" class="btn btn-danger btn-sm">Unenroll</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>You have not enrolled in any courses yet. Visit <a href="{{ url_for('courses') }}">Courses</a> to enroll.</p>
+    {% endfor %}
+</div>
+{% endblock %}

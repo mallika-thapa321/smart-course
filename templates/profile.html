@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Profile</h2>
+<ul class="list-group">
+    <li class="list-group-item"><strong>Username:</strong> {{ current_user.username }}</li>
+    <li class="list-group-item"><strong>Email:</strong> {{ current_user.email }}</li>
+    <li class="list-group-item"><strong>Role:</strong> {{ current_user.role }}</li>
+</ul>
+{% endblock %}
